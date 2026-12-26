@@ -1853,6 +1853,34 @@ body.sidebar-open .menu-toggle {
 .timeline-item:nth-child(4)::before { animation-delay: 1.2s; }
 .timeline-item:nth-child(5)::before { animation-delay: 1.6s; }
 
+.timeline-course-list {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.timeline-course-list li {
+  position: relative;
+  padding-left: 1.05rem;
+}
+
+.timeline-course-list li::before {
+  position: absolute;
+  top: 0.58em;
+  left: 0.1rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+  content: "";
+}
+
 .organization-logo,
 .organization-logo-wide,
 .organization-logo-esit {
