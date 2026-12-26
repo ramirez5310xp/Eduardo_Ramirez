@@ -1323,7 +1323,6 @@ button:focus-visible,
 }
 
 /* Iconografía consistente para navegación y secciones */
-.icon-library { position: absolute; width: 0; height: 0; overflow: hidden; }
 .ui-icon, .section-icon, .card-icon svg {
   width: 1.1rem;
   height: 1.1rem;

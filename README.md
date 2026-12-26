@@ -8,6 +8,7 @@ Portafolio estático y adaptable hecho con HTML, CSS y JavaScript. La página pr
 .
 ├── index.html
 ├── assets/
+│   ├── icons.svg
 │   ├── css/portfolio.css
 │   ├── js/portfolio.js
 │   └── images/
@@ -16,8 +17,10 @@ Portafolio estático y adaptable hecho con HTML, CSS y JavaScript. La página pr
 │       └── technologies/
 ├── demo-react/
 │   ├── index.html
-│   ├── assets/demo.js
-│   ├── assets/demo.css
+│   ├── assets/
+│   ├── icons.svgdemo.js
+│   ├── assets/
+│   ├── icons.svgdemo.css
 │   ├── favicon.svg
 │   └── icons.svg
 └── README.md
