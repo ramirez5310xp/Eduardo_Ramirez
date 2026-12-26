@@ -47,24 +47,91 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
+  const navMenu = document.getElementById("navMenu");
 
-  function closeMenu() {
-    navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Abrir menú");
+  const pagePanels = Array.from(document.querySelectorAll("main > section"));
+  const pageLinks = Array.from(navLinks.querySelectorAll("a"));
+  const pageProgress = document.getElementById("pageProgress");
+  let activePageIndex = 0;
+  pagePanels.forEach((page) => { page.tabIndex = -1; });
+
+  function setSidebarExpanded(isExpanded, { focusFirstLink = false } = {}) {
+    navMenu.classList.toggle("collapsed", !isExpanded);
+    document.body.classList.toggle("sidebar-collapsed", !isExpanded);
+    menuToggle.setAttribute("aria-expanded", String(isExpanded));
+    menuToggle.setAttribute("aria-label", isExpanded ? "Contraer menú" : "Expandir menú");
+    if (focusFirstLink) pageLinks[0].focus();
+  }
+  function setActivePage(pageId, { updateUrl = true, focusPanel = false } = {}) {
+    const nextIndex = pagePanels.findIndex((page) => page.id === pageId);
+    if (nextIndex < 0) return;
+
+    const direction = nextIndex >= activePageIndex ? "next" : "previous";
+    const main = document.querySelector("main");
+    main.dataset.pageDirection = direction;
+
+    pagePanels.forEach((page, index) => {
+      const isActive = index === nextIndex;
+      page.classList.toggle("is-active", isActive);
+      page.setAttribute("aria-hidden", String(!isActive));
+      page.inert = !isActive;
+    });
+
+    pageLinks.forEach((link) => {
+      if (link.hash === `#${pageId}`) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+
+    activePageIndex = nextIndex;
+    pageProgress.style.width = `${((nextIndex + 1) / pagePanels.length) * 100}%`;
+
+    if (updateUrl && window.location.hash !== `#${pageId}`) {
+      try {
+        window.history.pushState(null, "", `#${pageId}`);
+      } catch {
+        window.location.hash = pageId;
+      }
+    }
+
+    if (focusPanel) {
+      pagePanels[nextIndex].scrollTop = 0;
+      pagePanels[nextIndex].focus({ preventScroll: true });
+    }
   }
 
+  document.body.classList.add("page-navigation-enabled");
+  const initialPageId = window.location.hash.slice(1);
+  setActivePage(
+    pagePanels.some((page) => page.id === initialPageId) ? initialPageId : pagePanels[0].id,
+    { updateUrl: false }
+  );
+
+  setSidebarExpanded(true);
+
   menuToggle.addEventListener("click", () => {
-    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-    navLinks.classList.toggle("open", !isOpen);
-    menuToggle.setAttribute("aria-expanded", String(!isOpen));
-    menuToggle.setAttribute("aria-label", isOpen ? "Abrir menú" : "Cerrar menú");
+    const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+    setSidebarExpanded(!isExpanded, { focusFirstLink: !isExpanded });
+  });
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+
+    const requestedId = link.hash.slice(1) || pagePanels[0].id;
+    if (!pagePanels.some((page) => page.id === requestedId)) return;
+
+    event.preventDefault();
+    const isSidebarLink = navMenu.contains(link);
+    setActivePage(requestedId, { focusPanel: true });
+    if (isSidebarLink) setSidebarExpanded(false);
   });
 
-  navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", closeMenu);
+  window.addEventListener("popstate", () => {
+    const pageId = window.location.hash.slice(1) || pagePanels[0].id;
+    setActivePage(pageId, { updateUrl: false });
   });
-
   const filterButtons = document.querySelectorAll(".filter-btn");
   const projectCards = document.querySelectorAll(".project-card");
 
@@ -156,9 +223,17 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.addEventListener("keydown", (event) => {
+    const isEditing = event.target.closest("input, textarea, select, [contenteditable='true']");
+    if (!isEditing && !modal.classList.contains("open") && ["ArrowRight", "ArrowLeft"].includes(event.key)) {
+      event.preventDefault();
+      const offset = event.key === "ArrowRight" ? 1 : -1;
+      const nextIndex = (activePageIndex + offset + pagePanels.length) % pagePanels.length;
+      setActivePage(pagePanels[nextIndex].id, { focusPanel: true });
+      return;
+    }
     if (event.key === "Escape") {
       if (modal.classList.contains("open")) closeProjectModal();
-      closeMenu();
+      if (menuToggle.getAttribute("aria-expanded") === "true") setSidebarExpanded(false);
     }
 
     if (event.key === "Tab" && modal.classList.contains("open")) {

@@ -20,23 +20,15 @@
 </head>
 
 
-<body>
+<body class="sidebar-open">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KPL6FRRN" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 
   <!-- Barra de navegación -->
   <header class="navbar">
     <div class="container nav-content">
       <a href="#" class="logo">ER<span>.dev</span></a>
-      
-      <nav id="navMenu" aria-label="Navegación principal">
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#sobre-mi"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#i-user" /></svg>Sobre mí</a></li>
-          <li><a href="#stack"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#i-code" /></svg>Stack</a></li>
-          <li><a href="#proyectos"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#i-folder" /></svg>Proyectos</a></li>
-          <li><a href="#trayectoria"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#i-briefcase" /></svg>Trayectoria</a></li>
-          <li><a href="#contacto"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#i-mail" /></svg>Contacto</a></li>
-        </ul>
-      </nav>
+
+
 
       <div class="nav-actions">
         <div class="language-toggle" role="group" aria-label="Language / Idioma">
@@ -46,12 +38,24 @@
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Cambiar a tema claro" title="Cambiar tema claro/oscuro">
           <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#i-sun" /></svg>
         </button>
-        <button id="menuToggle" class="icon-btn mobile-only" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
-          <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#i-menu" /></svg>
-        </button>
+
       </div>
     </div>
+    <div class="page-progress" aria-hidden="true"><span id="pageProgress"></span></div>
   </header>
+    <button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-label="Contraer menú" aria-expanded="true" aria-controls="navMenu">
+    <svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#i-menu" /></svg>
+  </button>
+  <nav id="navMenu" class="sidebar" aria-label="Navegación principal" aria-hidden="false">
+    <div class="sidebar-heading"><span>Secciones</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#sobre-mi" aria-current="page" aria-label="Sobre mí"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#i-user" /></svg><span class="nav-label">Sobre mí</span></a></li>
+      <li><a href="#stack" aria-label="Stack"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#i-code" /></svg><span class="nav-label">Stack</span></a></li>
+      <li><a href="#proyectos" aria-label="Proyectos"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#i-folder" /></svg><span class="nav-label">Proyectos</span></a></li>
+      <li><a href="#trayectoria" aria-label="Trayectoria"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#i-briefcase" /></svg><span class="nav-label">Trayectoria</span></a></li>
+      <li><a href="#contacto" aria-label="Contacto"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#i-mail" /></svg><span class="nav-label">Contacto</span></a></li>
+    </ul>
+  </nav>
 
   <main>
     <!-- Presentación profesional y fotografía -->
@@ -414,6 +418,11 @@
           </a>
         </div>
       </div>
+            <footer class="footer">
+        <div class="container">
+          <p>&copy; 2026 Eduardo Antonio Ram&iacute;rez Car&iacute;as &middot; Licenciado en Inform&aacute;tica | Full Stack Developer</p>
+        </div>
+      </footer>
     </section>
   </main>
 
@@ -433,12 +442,6 @@
 
   <!-- Notificación Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <footer class="footer">
-    <div class="container">
-      <p>© 2026 Eduardo Antonio Ramírez Carías · Licenciado en Informática | Full Stack Developer</p>
-    </div>
-  </footer>
 
   <script src="assets/js/portfolio.js"></script>
 </body>

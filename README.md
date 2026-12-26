@@ -1,6 +1,6 @@
 # Portafolio de Eduardo Ramírez
 
-Portafolio estático y adaptable hecho con HTML, CSS y JavaScript. La página principal se despliega directamente desde `index.html`; no necesita Node.js, dependencias ni compilación.
+Portafolio estático y adaptable hecho con HTML, CSS y JavaScript. La página principal se despliega desde `index.html` y no necesita dependencias ni compilación.
 
 ## Estructura
 
@@ -9,32 +9,36 @@ Portafolio estático y adaptable hecho con HTML, CSS y JavaScript. La página pr
 ├── index.html
 ├── assets/
 │   ├── icons.svg
-│   ├── css/portfolio.css
-│   ├── js/portfolio.js
+│   ├── css/
+│   │   └── portfolio.css
+│   ├── js/
+│   │   └── portfolio.js
 │   └── images/
 │       ├── profile/
 │       ├── organizations/
 │       └── technologies/
 ├── demo-react/
 │   ├── index.html
-│   ├── assets/
-│   ├── icons.svgdemo.js
-│   ├── assets/
-│   ├── icons.svgdemo.css
 │   ├── favicon.svg
-│   └── icons.svg
+│   ├── icons.svg
+│   └── assets/
+│       ├── demo.css
+│       └── demo.js
 └── README.md
 ```
 
-El portafolio principal usa HTML, CSS y JavaScript nativo; no usa React. `demo-react/` es una aplicación independiente que se publica como demo enlazada desde la sección de proyectos. Su HTML crea el elemento `#root` y `assets/demo.js` monta ahí la aplicación React. El bundle usa React Router y consulta DummyJSON para listar, buscar, filtrar por categoría y ver productos; también envía solicitudes de creación, edición y eliminación, que DummyJSON simula sin conservar los cambios. `demo.js` está formateado para inspección, pero sigue siendo un bundle compilado. El código fuente de React vive en [su repositorio independiente](https://github.com/ramirez5310xp/react-products).
+El portafolio principal usa HTML, CSS y JavaScript nativo. Sus secciones se muestran como paneles de página; el menú lateral vertical con botón hamburguesa, las flechas izquierda/derecha y el historial del navegador permiten cambiar entre ellas. El menú inicia expandido; al seleccionar una sección se contrae a una barra de íconos con etiquetas flotantes al pasar el cursor. El botón alterna entre la barra compacta y el menú con etiquetas, y el contenido se desplaza para dejarle espacio.
+
+`demo-react/` es una aplicación independiente enlazada desde la sección de proyectos. Su HTML crea `#root` y carga el bundle compilado de React. Consulta DummyJSON para listar, buscar, filtrar y ver productos; las operaciones de creación, edición y eliminación son simuladas y no se guardan en el servicio.
 
 ## Ejecutar localmente
 
-Abre `index.html` en un navegador o inicia un servidor estático en la carpeta raíz. Para probar la demo React, sirve también la ruta `demo-react/` desde el mismo origen.
+Abre `index.html` en un navegador o sirve la carpeta raíz con cualquier servidor estático.
 
 ## Contenido
 
 - Perfil, habilidades, experiencia, formación y contacto.
-- Proyectos con filtros y ventanas de detalle.
-- Tema claro y oscuro, navegación adaptable y controles de teclado.
-- Demo React de productos publicada en una subruta.
+- Navegación horizontal entre secciones, con transiciones y estado activo.
+- Filtros y ventana de detalles para proyectos.
+- Tema claro y oscuro, controles por teclado y diseño adaptable.
+- Demo React publicada dentro de una subruta.
