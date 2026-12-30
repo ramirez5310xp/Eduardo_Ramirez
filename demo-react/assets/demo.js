@@ -16448,30 +16448,52 @@ var zn = g(),
   })();
 function Vn() {
   return (0, j.jsxs)(`nav`, {
+    className: `demo-sidebar`,
+    "aria-label": `Navegación principal`,
     children: [
-      (0, j.jsx)(`h2`, { children: `React Products` }),
+      (0, j.jsxs)(`div`, {
+        className: `demo-brand`,
+        children: [
+          (0, j.jsx)(`span`, { className: `demo-brand-mark`, "aria-hidden": `true`, children: `◈` }),
+          (0, j.jsxs)(`span`, { children: [`Catálogo`, (0, j.jsx)(`small`, { children: `DEMO REACT` })] }),
+        ],
+      }),
+      (0, j.jsx)(`span`, { className: `demo-nav-caption`, children: `MENÚ` }),
       (0, j.jsxs)(`ul`, {
         children: [
           (0, j.jsx)(`li`, {
-            children: (0, j.jsx)(On, { to: `/`, children: `Inicio` }),
+            children: (0, j.jsx)(On, { to: `/`, children: (0, j.jsxs)(`span`, { children: [(0, j.jsx)(`i`, { "aria-hidden": `true`, children: `⌂` }), `Inicio`] }) }),
           }),
           (0, j.jsx)(`li`, {
             children: (0, j.jsx)(On, {
               to: `/products`,
-              children: `Productos`,
+              children: (0, j.jsxs)(`span`, { children: [(0, j.jsx)(`i`, { "aria-hidden": `true`, children: `▦` }), `Productos`] }),
             }),
           }),
         ],
+      }),
+      (0, j.jsxs)(`div`, {
+        className: `demo-nav-note`,
+        children: [(0, j.jsx)(`strong`, { children: `Explora el catálogo` }), (0, j.jsx)(`span`, { children: `Busca, filtra y consulta productos.` })],
       }),
     ],
   });
 }
 function Hn() {
   return (0, j.jsxs)(`section`, {
+    className: `demo-home`,
     children: [
-      (0, j.jsx)(`h1`, { children: `Gestión de Productos` }),
-      (0, j.jsx)(`p`, {
-        children: `Aplicación desarrollada con React para consumir productos desde DummyJSON.`,
+      (0, j.jsx)(`span`, { className: `demo-eyebrow`, children: `DEMO INTERACTIVA · REACT` }),
+      (0, j.jsx)(`h1`, { children: `Todo tu catálogo, más fácil de explorar.` }),
+      (0, j.jsx)(`p`, { className: `demo-home-lead`, children: `Una aplicación de muestra para descubrir productos, buscar por nombre y filtrar por categoría. Entra al catálogo para ver cómo funciona.` }),
+      (0, j.jsx)(On, { className: `demo-home-cta`, to: `/products`, children: [`Explorar productos`, (0, j.jsx)(`span`, { "aria-hidden": `true`, children: `→` })] }),
+      (0, j.jsxs)(`div`, {
+        className: `demo-home-grid`,
+        children: [
+          (0, j.jsxs)(`article`, { children: [(0, j.jsx)(`span`, { className: `demo-step`, children: `01` }), (0, j.jsx)(`h2`, { children: `Encuentra` }), (0, j.jsx)(`p`, { children: `Busca por nombre o usa las categorías para acotar resultados.` })] }),
+          (0, j.jsxs)(`article`, { children: [(0, j.jsx)(`span`, { className: `demo-step`, children: `02` }), (0, j.jsx)(`h2`, { children: `Conoce` }), (0, j.jsx)(`p`, { children: `Abre la ficha de un producto para ver descripción, stock y valoración.` })] }),
+          (0, j.jsxs)(`article`, { children: [(0, j.jsx)(`span`, { className: `demo-step`, children: `03` }), (0, j.jsx)(`h2`, { children: `Prueba` }), (0, j.jsx)(`p`, { children: `Explora el formulario de alta, edición y eliminación. Los cambios son demostrativos y no se guardan.` })] }),
+        ],
       }),
     ],
   });
@@ -16847,6 +16869,9 @@ function tr() {
 }
 (0, zn.createRoot)(document.getElementById(`root`)).render(
   (0, j.jsx)(_.StrictMode, {
-    children: (0, j.jsx)(Dn, { children: (0, j.jsx)(tr, {}) }),
+    children: (0, j.jsx)(Dn, {
+      basename: "/Eduardo_Ramirez/demo-react",
+      children: (0, j.jsx)(tr, {}),
+    }),
   }),
 );
