@@ -22,7 +22,8 @@ Portafolio estático y adaptable hecho con HTML, CSS y JavaScript. La página pr
 │   ├── favicon.svg
 │   ├── icons.svg
 │   └── assets/
-│       └── index-*.js / index-*.css (compilación de Vite)
+│       ├── demo.js
+│       └── demo.css (compilación de Vite)
 └── README.md
 ```
 
